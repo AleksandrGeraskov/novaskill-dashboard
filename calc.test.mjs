@@ -26,3 +26,14 @@ test('сверка с заданием', () => {
   near(c.teamActiveHours(), 57.04);
   near(c.eveningPerHour(c.MONTHS.aug), 28.2);
 });
+test('подрядчик, предел смены и вечер', () => {
+  assert.equal(c.capacity(7), 179);
+  assert.equal(c.capacity(12), 308);
+  near(c.WORK_HOURS / c.teamActiveHours(), 0.8415, 0.001);
+  assert.ok(c.TEAM.onShift >= c.needOnShift(c.WORK_HOURS));
+  assert.ok(c.TEAM.staff < c.needOnShift(c.workHours(c.LAUNCH.avg)));
+  assert.ok(7 + c.TEAM.staff >= c.needOnShift(c.workHours(c.LAUNCH.avg)));
+  assert.equal(c.needOnShift(c.workHours(c.LAUNCH.peak)) - 7 - c.TEAM.staff, 8);
+  near(c.eveningContacts(c.MONTHS.aug), 113, 0.5);
+  near(7 * c.EVENING.hours * 60 / c.eveningContacts(c.MONTHS.aug), 14.9, 0.1);
+});

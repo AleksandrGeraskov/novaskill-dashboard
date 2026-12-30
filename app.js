@@ -11,6 +11,7 @@ const state = { month: 'aug', funnel: 'warm', day: 'usual', shifts: 5, managers:
 const DAYS = {
   usual: { name: 'Обычный', contacts: c.MONTHS.aug.warm, text: 'Обычному дню августа' },
   launch: { name: 'День запуска', contacts: c.LAUNCH.avg, text: 'Среднему дню запуска' },
+  peak: { name: 'Пик: 690', contacts: c.LAUNCH.peak, text: 'Максимальному пику' },
 };
 
 function segment(el, options, key, after) {
@@ -67,7 +68,7 @@ function renderFunnel() {
   const f = c.FUNNEL[state.funnel], m = c.MONTHS[state.month];
   $('funnelChart').innerHTML = f.steps.map((v, i) => row(STEPS[i], v, v)).join('');
   const paid = f.steps[3];
-  $('funnelText').innerHTML = `<p><b>${paid} из 100</b> ${f.name} доходят до полной оплаты</p><p>${FUNNEL_TEXT[state.funnel]}</p><p>При потоке ${m.gen} это около ${num(m[state.funnel] * paid / 100)} полных оплат в день.</p>`;
+  $('funnelText').innerHTML = `<p><b>${paid} из 100</b> ${f.name} доходят до полной оплаты за 14 дней</p><p>${FUNNEL_TEXT[state.funnel]}</p><p>Из одной дневной когорты ${m.gen} ожидается около ${num(m[state.funnel] * paid / 100)} полных оплат в течение 14 дней при той же конверсии. Тёплую и горячую группы не суммируем: их пересечение не задано.</p>`;
 }
 
 /* Штат */
@@ -76,7 +77,7 @@ function renderStaff() {
   const day = DAYS[state.day], hours = c.workHours(day.contacts), n = state.managers, r = c.load(n, hours), need = c.needOnShift(hours);
   $('mgr').value = n;
   $('mgr').setAttribute('aria-valuetext', `${n} ${plural(n, 'менеджер', 'менеджера', 'менеджеров')}, ${STATUS[r.status][1].toLowerCase()}`);
-  $('minus').disabled = n <= 4; $('plus').disabled = n >= 20;
+  $('minus').disabled = n <= 4; $('plus').disabled = n >= 30;
   $('mgrN').textContent = n;
   $('mgrW').textContent = `${plural(n, 'менеджер', 'менеджера', 'менеджеров')} в смене`;
   $('status').className = `status ${r.status}`;
@@ -85,7 +86,7 @@ function renderStaff() {
   $('gauge').style.width = `${Math.min(r.ratio * 50, 100)}%`;
   const gap = `${day.text} нужно ${num(hours)} ${plural(Math.round(hours), 'час', 'часа', 'часов')} работы и ${need} ${plural(need, 'человек', 'человека', 'человек')} в смене.`;
   const tail = r.status === 'deficit' ? ` Не хватает ${need - n}.` : n > need ? ` Запас: ${n - need}.` : '';
-  $('loadText').textContent = gap + tail;
+  $('loadText').textContent = `${gap}${tail} Такая смена закрывает до ${num(c.capacity(n))} контактов в день.`;
   const base = c.baseStaff(n, Number(state.shifts));
   $('base').textContent = base;
   $('full').textContent = c.withReserve(base);
@@ -100,7 +101,7 @@ function openRec(open) {
 $('showRec').onclick = () => { openRec(true); $('rec').scrollIntoView(); $('rec').focus({ preventScroll: true }); };
 $('recToggle').onclick = () => openRec($('recMore').hidden);
 
-const setManagers = (n) => { state.managers = Math.min(20, Math.max(4, n)); render(); };
+const setManagers = (n) => { state.managers = Math.min(30, Math.max(4, n)); render(); };
 $('mgr').oninput = (e) => setManagers(Number(e.target.value));
 $('minus').onclick = () => setManagers(state.managers - 1);
 $('plus').onclick = () => setManagers(state.managers + 1);

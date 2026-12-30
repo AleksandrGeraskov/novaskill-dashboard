@@ -28,6 +28,9 @@ export const needOnShift = (hours) => Math.ceil(hours / NORM - 1e-9);
 export const baseStaff = (onShift, shiftsPerWeek) => Math.ceil(onShift * DAYS / shiftsPerWeek - 1e-9);
 export const withReserve = (staff) => Math.ceil(staff * (1 + RESERVE) - 1e-9);
 
+// Сколько новых контактов в день закрывает смена при той же трудоёмкости, что в августе.
+export const capacity = (onShift) => Math.floor(onShift * NORM / WORK_HOURS * MONTHS.aug.warm + 1e-9);
+
 export function load(onShift, hours) {
   const perPerson = hours / onShift;
   const ratio = perPerson / NORM;
