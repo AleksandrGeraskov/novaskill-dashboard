@@ -1,0 +1,11 @@
+// Выкат: npx wrangler deploy -c bot/wrangler.jsonc. Секреты: TELEGRAM_TOKEN, WEBHOOK_SECRET (wrangler secret put).
+{
+  "name": "email-to-sheet-bot",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "vars": {
+    "FORM_ID": "1FAIpQLSdOT8FpSW2OzX_izClMJfWPLYj4VLy8qVTdOKQW7OYPh0ggWQ",
+    "EMAIL_FIELD": "entry.803651521"
+  }
+}

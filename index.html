@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaSkill: нужен ли свой отдел продаж</title>
+<meta name="description" content="Интерактивный отчёт: стоит ли переходить с внешнего отдела продаж на свой и сколько людей для этого нужно.">
+<meta name="theme-color" content="#171b3a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23171b3a'/><rect x='7' y='17' width='5' height='8' rx='1' fill='%238fa6ff'/><rect x='14' y='12' width='5' height='13' rx='1' fill='%238fa6ff'/><rect x='21' y='7' width='5' height='18' rx='1' fill='%23ffc650'/></svg>">
+<link rel="preload" href="fonts/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="who">NovaSkill, отчёт для коммерческого директора. Июнь–август 2026</p>
+    <h1>Свой отдел продаж нужен. Переходить лучше поэтапно</h1>
+    <p class="lead">За лето поток вырос почти вдвое, 64% контактов приходят вечером, а половина клиентов ждёт первого ответа дольше 8 часов 40 минут.</p>
+
+    <dl class="answer">
+      <div><dt>менеджеров в смене каждый день</dt><dd>7</dd></div>
+      <div><dt>в штате при графике 5/2</dt><dd>10</dd></div>
+      <div class="main"><dt>в штате с резервом 20%</dt><dd>12</dd></div>
+    </dl>
+
+    <div class="cta">
+      <button class="btn" id="showRec" type="button" aria-controls="recMore" aria-expanded="false">Показать рекомендацию</button>
+      <a class="link" href="#staff">Проверить расчёт штата</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="flow" aria-labelledby="flowH">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="flowH">Поток растёт каждый месяц</h2>
+        <div class="seg" role="group" aria-label="Период" id="months"></div>
+      </div>
+
+      <dl class="kpis" id="kpis" aria-live="polite"></dl>
+
+      <div class="two">
+        <figure class="card">
+          <figcaption>Новые тёплые контакты в день</figcaption>
+          <div class="cols" id="warmChart"></div>
+        </figure>
+        <figure class="card">
+          <figcaption>Горячие заявки в день</figcaption>
+          <div class="cols" id="hotChart"></div>
+        </figure>
+      </div>
+
+      <figure class="card">
+        <figcaption id="launchCap"></figcaption>
+        <div class="rows" id="launchChart"></div>
+        <p class="note">Пик запуска обычно длится 2 дня. Горячих заявок в такой день бывает до 86.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section id="vendor" aria-labelledby="vendorH">
+    <div class="wrap">
+      <h2 id="vendorH">У подрядчика хватает часов, но не хватает скорости</h2>
+      <div class="two">
+        <div class="card">
+          <h3>Часов в день больше, чем нужно</h3>
+          <div class="rows" id="hoursChart"></div>
+          <p class="note">Активность: 9,2 менеджера в смене по 6,2 часа. Это всё зафиксированное время, полезной работы в нём может быть меньше.</p>
+        </div>
+        <div class="card">
+          <h3>Но две трети клиентов ждут дольше 3 рабочих часов</h3>
+          <div class="stack" id="speedStack" role="img" aria-label="6% получают ответ за 15 минут, ещё 28% за 3 рабочих часа, 66% позже"></div>
+          <ul class="legend">
+            <li><i class="c1"></i>за 15 минут <b>6%</b></li>
+            <li><i class="c2"></i>до 3 рабочих часов <b>28%</b></li>
+            <li><i class="c3"></i>позже <b>66%</b></li>
+          </ul>
+          <p class="note">На 65% входящих сообщений сначала отвечает только автоматика. Человек подключается позже или не подключается.</p>
+        </div>
+      </div>
+
+      <div class="card evening">
+        <div>
+          <h3>Работа приходит вечером</h3>
+          <p>С 18:30 до 22:30 проходит 17% суток и 64% контактов. Медианный ответ на заявку, оставленную в 20:00, придёт в 04:40.</p>
+        </div>
+        <div class="pair">
+          <span>Сутки</span><div class="track"><i style="width:16.7%"></i></div><b>4 ч из 24</b>
+          <span>Контакты</span><div class="track"><i style="width:64%"></i></div><b>64%</b>
+        </div>
+      </div>
+
+      <dl class="facts">
+        <div><dt>менеджеров в штате подрядчика</dt><dd>12</dd></div>
+        <div><dt>в смене в среднем</dt><dd>9,2</dd></div>
+        <div><dt>попыток звонка на человека в день</dt><dd>96</dd></div>
+        <div><dt>сообщений на человека в день</dt><dd>118</dd></div>
+        <div><dt>минут на телефоне, включая гудки</dt><dd>128</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="funnel" aria-labelledby="funnelH">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="funnelH">Горячие заявки платят в 6 раз чаще</h2>
+        <div class="seg" role="group" aria-label="Воронка" id="funnelSeg"></div>
+      </div>
+      <div class="card funnel">
+        <div class="rows" id="funnelChart" aria-live="polite"></div>
+        <div class="insight" id="funnelText" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="staff" aria-labelledby="staffH">
+    <div class="wrap">
+      <h2 id="staffH">Сколько людей нужно в смене</h2>
+      <div class="card calc">
+        <div class="controls">
+          <div>
+            <p class="lbl" id="dayL">Какой день считаем</p>
+            <div class="seg" role="group" aria-labelledby="dayL" id="daySeg"></div>
+          </div>
+          <div>
+            <label class="lbl" for="mgr">Менеджеров в смене</label>
+            <div class="slider">
+              <button type="button" id="minus" aria-label="Убрать одного менеджера">−</button>
+              <input type="range" id="mgr" min="4" max="20" step="1" value="7">
+              <button type="button" id="plus" aria-label="Добавить одного менеджера">+</button>
+            </div>
+          </div>
+          <div>
+            <p class="lbl" id="grL">График сотрудника</p>
+            <div class="seg" role="group" aria-labelledby="grL" id="graphSeg"></div>
+          </div>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <p class="big"><b id="mgrN"></b> <span id="mgrW"></span></p>
+          <p class="status" id="status"></p>
+          <div class="gauge"><div class="track"><i id="gauge"></i><u></u></div><small>норма 7 ч</small></div>
+          <p id="loadText"></p>
+          <dl class="staffing">
+            <div><dt>базовый штат</dt><dd id="base"></dd></div>
+            <div><dt>с резервом 20%</dt><dd id="full"></dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <details class="how">
+        <summary>Как посчитано</summary>
+        <ul>
+          <li>Смена: 48 часов работы в день ÷ 7 полезных часов = 6,9, округляем до 7.</li>
+          <li>Штат 5/2: 7 человек × 7 дней ÷ 5 смен = 9,8, округляем до 10.</li>
+          <li>Резерв 20% на отпуска и болезни: 10 × 1,2 = 12. Процент наш, в исходных данных его нет.</li>
+          <li>В исходных данных указаны и 6 смен в неделю, и график 5/2. За основу взят 5/2: при 6 сменах выходит 42 полезных часа в неделю, это больше стандартных 40. Вариант с 6 сменами можно включить в расчёте.</li>
+          <li>День запуска: считаем, что работа растёт так же, как число контактов. 48 × 420 ÷ 176 ≈ 115 часов.</li>
+          <li>Дефицит: больше 7 часов на человека. Баланс: 85–100% нормы. Резерв: меньше 85%.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="rec" class="rec" aria-labelledby="recH" tabindex="-1">
+    <div class="wrap">
+      <h2 id="recH">Рекомендация: строить свою команду, подрядчика оставить на запуски</h2>
+      <p class="lead">Главная проблема не в числе менеджеров, а в том, когда они работают и кому отвечают первым. Своей командой этим проще управлять. Держать штат под пик невыгодно: запуску нужно 17 человек в смене вместо 7.</p>
+      <button class="btn dark" id="recToggle" type="button" aria-controls="recMore" aria-expanded="false">Показать план перехода</button>
+
+      <div id="recMore" hidden>
+        <ol class="steps">
+          <li><h3>Перестроить вечер</h3><p>Ещё с подрядчиком: усилить смену с 18:30 до 22:30 и отвечать на горячие заявки первыми. Цель для них: ответ за 15 минут.</p></li>
+          <li><h3>Нанять 10 человек</h3><p>График 5/2 со скользящими выходными, 7 человек в смене. Сначала передать им горячие заявки, затем весь ежедневный поток.</p></li>
+          <li><h3>Дорасти до 12</h3><p>Двое закрывают отпуска и болезни. Подрядчик остаётся только на дни запуска: это ещё около 10 человек в смене.</p></li>
+        </ol>
+        <div class="two">
+          <div class="card">
+            <h3>Когда идти дальше</h3>
+            <p>Своя команда отвечает быстрее подрядчика, а доля полных оплат не ниже 43 из 100 горячих заявок и 7 из 100 тёплых контактов.</p>
+          </div>
+          <div class="card">
+            <h3>Что проверить до найма</h3>
+            <p>Стоимость подрядчика и своей команды. В данных её нет, поэтому отчёт отвечает за нагрузку и скорость, но не обещает экономию.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Компания и цифры условные, собраны для тестового задания.</div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
